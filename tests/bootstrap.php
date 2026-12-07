@@ -3,6 +3,10 @@ if ( ! defined( 'PROJECT' ) ) {
 	define( 'PROJECT', __DIR__ . '/../includes/' );
 }
 
+if ( ! defined( 'WP_MOCK_INCLUDE_DIR' ) ) {
+	define( 'WP_MOCK_INCLUDE_DIR', PROJECT );
+}
+
 if ( ! defined( 'ND_TEAM_DIR' ) ) {
 	define( 'ND_TEAM_DIR', __DIR__ . '/' );
 }
@@ -14,18 +18,44 @@ if ( ! defined( 'WP_LANG_DIR' ) ) {
 if ( ! defined( 'ND_TEAM_PATH' ) ) {
 	define( 'ND_TEAM_PATH', 'path' );
 }
+if ( ! defined( 'ND_TEAM_URL' ) ) {
+	define( 'ND_TEAM_URL', 'https://example.test/wp-content/plugins/nd-team/' );
+}
+if ( ! defined( 'ND_TEAM_VERSION' ) ) {
+	define( 'ND_TEAM_VERSION', '0.1.0' );
+}
 
 if ( ! file_exists( __DIR__ . '/../vendor/autoload.php' ) ) {
-	throw new PHPUnit_Framework_Exception(
+	throw new \RuntimeException(
 		'ERROR' . PHP_EOL . PHP_EOL .
 		'You must use Composer to install the test suite\'s dependencies!' . PHP_EOL
 	);
 }
 
-require_once __DIR__ . '/../vendor/autoload.php';
+if ( ! class_exists( 'WP_Error' ) ) {
+	class WP_Error {
+		public $code;
+		public $message;
+		public $data;
 
-require_once __DIR__ . '/../tests/phpunit/test-tools/TestCase.php';
+		public function __construct( $code = '', $message = '', $data = '' ) {
+			$this->code    = $code;
+			$this->message = $message;
+			$this->data    = $data;
+		}
+
+		public function get_error_code() {
+			return $this->code;
+		}
+
+		public function get_error_message() {
+			return $this->message;
+		}
+	}
+}
+
+require_once __DIR__ . '/../vendor/antecedent/patchwork/Patchwork.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
 WP_Mock::setUsePatchwork( true );
 WP_Mock::bootstrap();
-WP_Mock::tearDown();

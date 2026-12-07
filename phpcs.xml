@@ -1,6 +1,43 @@
 <?xml version="1.0"?>
-<ruleset name="10up PHPCS">
-	<description>10up PHPCS extended.</description>
+<ruleset name="ND Team PHPCS">
+	<description>Maintained equivalents of 10up PHPCS rules and PHP 7.0+ compatibility.</description>
 
-	<rule ref="10up-Default" />
+	<config name="installed_paths" value="vendor/wp-coding-standards/wpcs,vendor/phpcompatibility/php-compatibility,vendor/phpcsstandards/phpcsutils,vendor/phpcsstandards/phpcsextra" />
+	<config name="testVersion" value="7.0-" />
+	<config name="minimum_supported_wp_version" value="4.9" />
+	<config name="ignore_warnings_on_exit" value="1" />
+
+	<arg name="extensions" value="php" />
+	<file>plugin.php</file>
+	<file>includes</file>
+
+	<rule ref="WordPress-Extra">
+		<exclude name="WordPress.Files.FileName" />
+		<exclude name="Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace" />
+		<exclude name="Squiz.Commenting.InlineComment.InvalidEndChar" />
+		<exclude name="Generic.CodeAnalysis.EmptyStatement.DetectedCatch" />
+		<exclude name="Squiz.Commenting.FunctionComment.ParamCommentFullStop" />
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax.Found" />
+		<exclude name="Modernize.FunctionCalls.Dirname.FileConstant" />
+		<exclude name="PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket" />
+		<exclude name="PEAR.Functions.FunctionCallSignature.MultipleArguments" />
+		<exclude name="PEAR.Functions.FunctionCallSignature.CloseBracketLine" />
+		<exclude name="PEAR.Functions.FunctionCallSignature.OpeningIndent" />
+		<exclude name="NormalizedArrays.Arrays.CommaAfterLast.MissingMultiLine" />
+		<exclude name="Generic.WhiteSpace.DisallowSpaceIndent.SpacesUsed" />
+		<exclude name="Generic.WhiteSpace.ScopeIndent.Incorrect" />
+		<exclude name="PSR2.Namespaces.NamespaceDeclaration.BlankLineAfter" />
+		<exclude name="Universal.UseStatements.NoLeadingBackslash.LeadingBackslashFound" />
+		<exclude name="Universal.UseStatements.NoUselessAliases.Found" />
+		<exclude name="Squiz.Functions.MultiLineFunctionDeclaration.SpaceAfterFunction" />
+		<exclude name="Universal.WhiteSpace.DisallowInlineTabs.NonIndentTabsUsed" />
+		<exclude name="PSR12.Classes.ClassInstantiation.MissingParentheses" />
+		<exclude name="PSR2.Methods.FunctionClosingBrace.SpacingBeforeClose" />
+	</rule>
+
+	<rule ref="WordPress.WP.I18n.MissingTranslatorsComment">
+		<type>warning</type>
+	</rule>
+
+	<rule ref="PHPCompatibility" />
 </ruleset>

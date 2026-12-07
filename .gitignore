@@ -26,3 +26,6 @@ Session.vim
 # Windows
 Thumbs.db
 Desktop.ini
+
+# Local test results
+.phpunit.result.cache

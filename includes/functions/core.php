@@ -102,8 +102,8 @@ function script_url( $script, $context ) {
 	}
 
 	return ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ?
-		ND_TEAM_URL . "assets/js/${context}/{$script}.js" :
-		ND_TEAM_URL . "dist/js/${context}.min.js";
+		ND_TEAM_URL . "assets/js/{$context}/{$script}.js" :
+		ND_TEAM_URL . "dist/js/{$context}.min.js";
 
 }
 
@@ -122,8 +122,8 @@ function style_url( $stylesheet, $context ) {
 	}
 
 	return ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ?
-		ND_TEAM_URL . "assets/css/${context}/{$stylesheet}.css" :
-		ND_TEAM_URL . "dist/css/${stylesheet}.min.css";
+		ND_TEAM_URL . "assets/css/{$context}/{$stylesheet}.css" :
+		ND_TEAM_URL . "dist/css/{$stylesheet}.min.css";
 
 }
 
